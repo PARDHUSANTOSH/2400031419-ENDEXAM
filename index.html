@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Search Filter for Student List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        input { width: 300px; padding: 8px; margin-bottom: 10px; }
+        ul { list-style-type: none; padding: 0; }
+        li { padding: 6px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<h2>Live Search Filter: Student List</h2>
+
+<input type="text" id="search" placeholder="Search by Name or Roll No">
+
+<ul id="studentList"></ul>
+
+<script>
+    let students = [
+        { name: "Rahul Kumar", roll: "101" },
+        { name: "Priya Sharma", roll: "102" },
+        { name: "Arjun Verma", roll: "103" },
+        { name: "Sneha Patel", roll: "104" },
+        { name: "Amit Singh", roll: "105" }
+    ];
+
+    const studentList = document.getElementById("studentList");
+    const searchInput = document.getElementById("search");
+
+    function displayStudents(list) {
+        studentList.innerHTML = "";
+        list.forEach(s => {
+            let li = document.createElement("li");
+            li.textContent = `${s.name} - ${s.roll}`;
+            studentList.appendChild(li);
+        });
+    }
+
+    searchInput.addEventListener("keyup", function () {
+        let query = searchInput.value.toLowerCase();
+        let filtered = students.filter(s =>
+            s.name.toLowerCase().includes(query) || s.roll.includes(query)
+        );
+        displayStudents(filtered);
+    });
+
+    displayStudents(students);
+</script>
+
+</body>
+</html>
